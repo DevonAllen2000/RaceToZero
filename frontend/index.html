@@ -1,0 +1,88 @@
+  <!--
+    Main Page
+
+    Defines the structure of the frontend UI:
+    - Player name input and difficulty selector
+    - Start button and live stats panel
+    - Game board where target buttons are rendered
+    - Difficulty-based leaderboard sections
+
+    Game behavior is handled by game.js.
+    Styling is handled by styles.css.
+  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RaceToZero</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>RaceToZero</h1>
+    <p>
+      Click the buttons as close to 0 as possible. Final time is the sum of the absolute value of all click times. Lower is better!
+    </p>
+
+    <div class="controls">
+      <input id="playerNameInput" type="text" placeholder="Player name" maxlength="20" />
+
+      <select id="difficultySelect">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+
+      <button id="startButton" type="button">Start Game</button>
+    </div>
+
+    <section class="stats-panel">
+      <div>
+        <span class="label">Total Error</span>
+        <strong id="totalErrorDisplay">0.00s</strong>
+      </div>
+
+      <div>
+        <span class="label">Previous Result</span>
+        <strong id="previousResultDisplay">--</strong>
+      </div>
+
+      <div>
+        <span class="label">Targets Hit</span>
+        <strong id="targetsHitDisplay">0 / 0</strong>
+      </div>
+    </section>
+
+    <section id="gameBoard" class="game-board"></section>
+
+
+    <section class="leaderboard-panel">
+      <h2>Leaderboard</h2>
+      <p>
+        No Profanity
+      </p>
+
+      <div class="leaderboard-grid">
+        <div class="leaderboard-column">
+          <h3>Easy</h3>
+          <ol id="easyLeaderboardList"></ol>
+        </div>
+
+        <div class="leaderboard-column">
+          <h3>Medium</h3>
+          <ol id="mediumLeaderboardList"></ol>
+        </div>
+
+        <div class="leaderboard-column">
+          <h3>Hard</h3>
+          <ol id="hardLeaderboardList"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
