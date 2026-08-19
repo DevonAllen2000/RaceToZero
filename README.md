@@ -11,8 +11,8 @@ The frontend is built with JavaScript, HTML, and CSS. The backend uses C# with a
 ### Requirements
 
 - .NET SDK
-- A modern web browser
-- Python (optional, for serving the frontend)
+- A web browser
+- Python 
 
 ### 1. Clone the repository
 
